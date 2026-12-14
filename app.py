@@ -56,6 +56,13 @@ def thanh_toan(tien_khach_dua):
     if tien_khach_dua < can_thanh_toan:
         return -1
 
+    for ma_mon, so_luong in gio_hang.items():
+        for item in mon:
+            if item["ma"] == ma_mon:
+                item["con_lai"] -= so_luong
+                break
+
+    gio_hang.clear()
     return tien_khach_dua - can_thanh_toan
 
 
