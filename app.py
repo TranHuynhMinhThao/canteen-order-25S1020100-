@@ -35,6 +35,7 @@ def xem_gio_hang():
             if item["ma"] == ma_mon:
                 thanh_tien = item["gia"] * so_luong
                 tong_tien += thanh_tien
+                print(f"{item['ten']} | SL: {so_luong} | Thành tiền: {thanh_tien}")
                 break
 
     return tong_tien
