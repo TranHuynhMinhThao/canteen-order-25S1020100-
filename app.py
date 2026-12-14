@@ -19,6 +19,19 @@ def them_vao_gio(ma_mon, so_luong):
             so_luong_moi = so_luong_hien_tai + so_luong
             if so_luong_moi > item["con_lai"]:
                 return False
-            break
-    else:
-        return False
+            gio_hang[ma_mon] = so_luong_moi
+            return True
+
+    return False
+
+
+def xem_gio_hang():
+    pass
+
+
+def thanh_toan(tien_khach_dua):
+    pass
+
+
+if __name__ == "__main__":
+    print("Đặt món căng tin")
