@@ -42,6 +42,7 @@ def xem_gio_hang():
 
 
 def thanh_toan(tien_khach_dua):
+    # Tính tổng tiền món + phí đóng gói, kiểm tra tiền đưa và cập nhật tồn kho/giỏ hàng
     if not gio_hang:
         return -1
 
