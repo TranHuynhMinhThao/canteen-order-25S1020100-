@@ -26,11 +26,37 @@ def them_vao_gio(ma_mon, so_luong):
 
 
 def xem_gio_hang():
-    pass
+    if not gio_hang:
+        return 0
+
+    tong_tien = 0
+    for ma_mon, so_luong in gio_hang.items():
+        for item in mon:
+            if item["ma"] == ma_mon:
+                thanh_tien = item["gia"] * so_luong
+                tong_tien += thanh_tien
+                print(f"{item['ten']} | SL: {so_luong} | Thành tiền: {thanh_tien}")
+                break
+
+    return tong_tien
 
 
 def thanh_toan(tien_khach_dua):
-    pass
+    if not gio_hang:
+        return -1
+
+    tong_tien_mon = 0
+    for ma_mon, so_luong in gio_hang.items():
+        for item in mon:
+            if item["ma"] == ma_mon:
+                tong_tien_mon += item["gia"] * so_luong
+                break
+
+    can_thanh_toan = tong_tien_mon + PHI_DONG_GOI
+    if tien_khach_dua < can_thanh_toan:
+        return -1
+
+    return tien_khach_dua - can_thanh_toan
 
 
 if __name__ == "__main__":
