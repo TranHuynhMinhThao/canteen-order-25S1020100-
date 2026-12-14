@@ -42,7 +42,29 @@ def xem_gio_hang():
 
 
 def thanh_toan(tien_khach_dua):
-    pass
+    # Tính tổng tiền món + phí đóng gói, kiểm tra tiền đưa và cập nhật tồn kho/giỏ hàng
+    if not gio_hang:
+        return -1
+
+    tong_tien_mon = 0
+    for ma_mon, so_luong in gio_hang.items():
+        for item in mon:
+            if item["ma"] == ma_mon:
+                tong_tien_mon += item["gia"] * so_luong
+                break
+
+    can_thanh_toan = tong_tien_mon + PHI_DONG_GOI
+    if tien_khach_dua < can_thanh_toan:
+        return -1
+
+    for ma_mon, so_luong in gio_hang.items():
+        for item in mon:
+            if item["ma"] == ma_mon:
+                item["con_lai"] -= so_luong
+                break
+
+    gio_hang.clear()
+    return tien_khach_dua - can_thanh_toan
 
 
 if __name__ == "__main__":
